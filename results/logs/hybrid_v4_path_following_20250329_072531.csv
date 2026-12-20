@@ -1,0 +1,12 @@
+Time_s,Green_Y,Blue_Y,Red_Y,State,Traffic_Target,Path_Error,Forward_Command,Steering_Command,Reason
+0.0,386.0,334.0,299.0,WAIT_GREEN,0.0,-3.0,0,0.0,Confirming block order
+0.103,386.0,334.0,299.0,WAIT_GREEN,0.0,-3.0,0,0.0,Confirming block order
+0.203,386.0,334.0,299.0,NORMAL,40.0,-3.0,4.0,0.0,Normal speed
+0.303,386.0,334.0,299.0,NORMAL,40.0,-3.0,8.0,0.0,Normal speed
+0.403,386.0,334.0,299.0,NORMAL,40.0,-3.0,12.0,0.0,Normal speed
+0.503,386.0,333.0,300.0,NORMAL,40.0,-3.0,16.0,0.0,Normal speed
+0.603,386.0,334.0,300.0,NORMAL,40.0,-3.0,20.0,0.0,Normal speed
+0.703,386.0,334.0,299.0,NORMAL,40.0,-3.0,24.0,0.0,Normal speed
+0.803,386.0,334.0,299.0,NORMAL,40.0,-3.0,28.0,0.0,Normal speed
+0.903,387.0,334.0,299.0,NORMAL,40.0,3.5,32.0,0.0,Normal speed
+1.003,387.0,335.0,301.0,NORMAL,40.0,22.0,33.57,0.051,Normal speed

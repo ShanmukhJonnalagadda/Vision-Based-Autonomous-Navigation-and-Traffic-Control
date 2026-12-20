@@ -1,0 +1,29 @@
+Time_s,Green_Y,Blue_Y,Red_Y,State,Traffic_Target,Path_Error,Forward_Command,Steering_Command,Reason
+0.0,387.0,330.0,305.0,WAIT_GREEN,0.0,5.0,0,0.0,Confirming block order
+0.103,385.0,331.0,305.0,WAIT_GREEN,0.0,4.0,0,0.0,Confirming block order
+0.203,385.0,331.0,305.0,NORMAL,40.0,4.0,4.0,0.0,Normal speed
+0.303,385.0,331.0,305.0,NORMAL,40.0,3.5,8.0,0.0,Normal speed
+0.403,385.0,331.0,304.0,NORMAL,40.0,4.0,12.0,0.0,Normal speed
+0.503,385.0,331.0,304.0,NORMAL,40.0,4.0,16.0,0.0,Normal speed
+0.603,385.0,331.0,305.0,NORMAL,40.0,4.0,20.0,0.0,Normal speed
+0.703,385.0,330.0,305.0,NORMAL,40.0,5.0,24.0,0.0,Normal speed
+0.803,385.0,331.0,305.0,NORMAL,40.0,5.0,28.0,0.0,Normal speed
+0.903,385.0,330.0,305.0,NORMAL,40.0,4.5,32.0,0.0,Normal speed
+1.003,386.0,332.0,307.0,NORMAL,40.0,4.5,36.0,0.0,Normal speed
+1.103,388.0,332.0,306.0,NORMAL,40.0,2.0,40,0.0,Normal speed
+1.204,391.0,335.0,307.0,NORMAL,40.0,-0.5,40,0.0,Normal speed
+1.304,392.0,333.0,305.0,NORMAL,40.0,2.5,40,0.0,Normal speed
+1.404,400.0,338.0,310.0,NORMAL,40.0,-4.0,40,0.0,Normal speed
+1.504,402.0,338.0,309.0,NORMAL,40.0,-1.5,40,0.0,Normal speed
+1.604,412.0,342.0,311.0,NORMAL,40.0,-3.5,40,0.0,Normal speed
+1.704,420.0,345.0,313.0,NORMAL,40.0,-4.0,40,0.0,Normal speed
+1.804,422.0,347.0,314.0,NORMAL,40.0,-4.5,40,0.0,Normal speed
+1.904,427.0,348.0,314.0,NORMAL,40.0,-4.0,40,0.0,Normal speed
+2.006,435.0,353.0,316.0,BLUE_APPROACH,39.25,-5.0,39.25,0.0,Proportional blue slowdown
+2.107,450.0,363.0,326.0,BLUE_APPROACH,36.75,-11.0,36.75,0.018,Proportional blue slowdown
+2.207,449.0,360.0,322.0,BLUE_APPROACH,36.75,-8.0,36.75,0.009,Proportional blue slowdown
+2.307,461.0,367.0,328.0,BLUE_APPROACH,35.75,-12.0,35.75,0.021,Proportional blue slowdown
+2.407,470.0,371.0,329.0,BLUE_APPROACH,34.75,-14.0,34.75,0.027,Proportional blue slowdown
+2.507,476.0,373.0,329.0,BLUE_APPROACH,34.25,-15.5,34.25,0.0315,Proportional blue slowdown
+2.607,480.0,378.0,333.0,BLUE_APPROACH,33.0,-19.5,33.0,0.0435,Proportional blue slowdown
+2.707,480.0,384.0,336.0,BLUE_APPROACH,31.5,-23.0,31.5,0.054,Proportional blue slowdown

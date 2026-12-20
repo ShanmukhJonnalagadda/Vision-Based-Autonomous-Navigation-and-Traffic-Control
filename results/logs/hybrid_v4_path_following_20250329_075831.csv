@@ -1,0 +1,61 @@
+Time_s,Green_Y,Blue_Y,Red_Y,State,Traffic_Target,Path_Error,Forward_Command,Steering_Command,Reason
+0.0,383.0,332.0,285.0,WAIT_GREEN,0.0,-5.0,0,0.0,Confirming block order
+0.1,384.0,331.0,285.0,WAIT_GREEN,0.0,-5.0,0,0.0,Confirming block order
+0.2,384.0,330.0,285.0,NORMAL,40.0,-5.5,4.0,0.0,Normal speed
+0.302,383.0,330.0,285.0,NORMAL,40.0,-5.0,8.0,0.0,Normal speed
+0.402,384.0,330.0,285.0,NORMAL,40.0,-5.0,12.0,0.0,Normal speed
+0.502,383.0,332.0,285.0,NORMAL,40.0,-5.0,16.0,0.0,Normal speed
+0.602,384.0,332.0,285.0,NORMAL,40.0,-5.0,20.0,0.0,Normal speed
+0.702,383.0,331.0,286.0,NORMAL,40.0,-5.0,24.0,0.0,Normal speed
+0.802,384.0,332.0,285.0,NORMAL,40.0,-5.0,28.0,0.0,Normal speed
+0.902,385.0,333.0,286.0,NORMAL,40.0,1.5,32.0,0.0,Normal speed
+1.002,387.0,334.0,286.0,NORMAL,40.0,15.5,36.0,0.0315,Normal speed
+1.102,390.0,336.0,289.0,NORMAL,40.0,23.0,33.19,0.054,Normal speed
+1.202,393.0,337.0,287.0,NORMAL,40.0,23.5,33.0,0.0555,Normal speed
+1.302,400.0,334.0,283.0,NORMAL,40.0,19.5,34.51,0.0435,Normal speed
+1.402,399.0,339.0,287.0,NORMAL,40.0,14.5,36.4,0.0285,Normal speed
+1.502,405.0,341.0,287.0,NORMAL,40.0,8.0,38.86,0.009,Normal speed
+1.602,416.0,347.0,290.0,NORMAL,40.0,0.5,40,0.0,Normal speed
+1.703,422.0,350.0,292.0,NORMAL,40.0,-5.5,39.81,-0.0015,Normal speed
+1.805,428.0,353.0,294.0,BLUE_APPROACH,39.25,-6.5,39.25,-0.0045,Proportional blue slowdown
+1.905,441.0,357.0,293.0,BLUE_APPROACH,38.25,-5.5,38.25,-0.0015,Proportional blue slowdown
+2.006,444.0,358.0,293.0,BLUE_APPROACH,38.0,-6.5,38.0,-0.0045,Proportional blue slowdown
+2.106,451.0,361.0,291.0,BLUE_APPROACH,37.25,-3.5,37.25,0.0,Proportional blue slowdown
+2.206,460.0,363.0,292.0,BLUE_APPROACH,36.75,-1.5,36.75,0.0,Proportional blue slowdown
+2.306,472.0,372.0,295.0,BLUE_APPROACH,34.5,-3.5,34.5,0.0,Proportional blue slowdown
+2.406,480.0,374.0,297.0,BLUE_APPROACH,34.0,-2.5,34.0,0.0,Proportional blue slowdown
+2.506,480.0,384.0,302.0,BLUE_APPROACH,31.5,-5.0,31.5,0.0,Proportional blue slowdown
+2.606,480.0,388.0,303.0,BLUE_APPROACH,30.5,-5.0,30.5,0.0,Proportional blue slowdown
+2.706,480.0,387.0,302.0,BLUE_APPROACH,30.5,-3.0,30.5,0.0,Proportional blue slowdown
+2.806,,396.0,305.0,SLOW,30.0,0.5,30.0,0.0,Blue slowdown completed
+2.906,,396.0,300.0,SLOW,30.0,1.0,30.0,0.0,Maintaining reduced speed
+3.006,,404.0,303.0,SLOW,30.0,3.0,30.0,0.0,Maintaining reduced speed
+3.106,,414.0,309.0,SLOW,30.0,-2.5,30.0,0.0,Maintaining reduced speed
+3.206,,425.0,314.0,SLOW,30.0,-5.5,30.0,-0.0015,Maintaining reduced speed
+3.306,,425.0,311.0,SLOW,30.0,1.0,30.0,0.0,Maintaining reduced speed
+3.407,,425.0,310.0,SLOW,30.0,4.5,30.0,0.0,Maintaining reduced speed
+3.507,,436.0,311.0,SLOW,30.0,2.5,30.0,0.0,Maintaining reduced speed
+3.607,,442.0,312.0,SLOW,30.0,3.5,30.0,0.0,Maintaining reduced speed
+3.707,,448.0,312.0,SLOW,30.0,5.5,30.0,0.0015,Maintaining reduced speed
+3.807,,461.0,317.0,SLOW,30.0,2.0,30.0,0.0,Maintaining reduced speed
+3.907,,468.0,317.0,SLOW,30.0,5.5,30.0,0.0015,Maintaining reduced speed
+4.007,,474.0,312.0,SLOW,30.0,11.5,30.0,0.0195,Maintaining reduced speed
+4.107,,480.0,318.0,SLOW,30.0,6.5,30.0,0.0045,Maintaining reduced speed
+4.207,,480.0,321.0,SLOW,30.0,4.0,30.0,0.0,Maintaining reduced speed
+4.307,,,323.0,SLOW,30.0,0.0,30.0,0.0,Maintaining reduced speed
+4.407,,,327.0,SLOW,30.0,-2.5,30.0,0.0,Maintaining reduced speed
+4.507,,,330.0,SLOW,30.0,-4.5,30.0,0.0,Maintaining reduced speed
+4.607,,,333.0,SLOW,30.0,-5.5,30.0,-0.0015,Maintaining reduced speed
+4.707,,,334.0,SLOW,30.0,-6.0,30.0,-0.003,Maintaining reduced speed
+4.808,,,334.0,SLOW,30.0,-4.0,30.0,0.0,Maintaining reduced speed
+4.908,,,337.0,SLOW,30.0,-2.5,30.0,0.0,Maintaining reduced speed
+5.008,,,340.0,SLOW,30.0,-3.0,30.0,0.0,Maintaining reduced speed
+5.108,,,343.0,SLOW,30.0,-4.5,30.0,0.0,Maintaining reduced speed
+5.208,,,345.0,SLOW,30.0,-4.5,30.0,0.0,Maintaining reduced speed
+5.308,,,351.0,SLOW,30.0,-7.0,30.0,-0.006,Maintaining reduced speed
+5.408,,,353.0,SLOW,30.0,-8.0,30.0,-0.009,Maintaining reduced speed
+5.508,,,357.0,SLOW,30.0,-6.0,30.0,-0.003,Maintaining reduced speed
+5.608,,,359.0,SLOW,30.0,-5.5,30.0,-0.0015,Maintaining reduced speed
+5.708,,,363.0,SLOW,30.0,-7.0,30.0,-0.006,Maintaining reduced speed
+5.808,,,361.0,SLOW,30.0,-4.5,30.0,0.0,Maintaining reduced speed
+5.908,,,363.0,SLOW,30.0,-1.5,30.0,0.0,Maintaining reduced speed

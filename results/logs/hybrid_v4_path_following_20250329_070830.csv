@@ -1,0 +1,45 @@
+Time_s,Green_Y,Blue_Y,Red_Y,State,Traffic_Target,Path_Error,Forward_Command,Steering_Command,Reason
+0.0,387.0,335.0,314.0,WAIT_GREEN,0.0,7.0,0,0.0,Confirming block order
+0.1,387.0,335.0,313.0,WAIT_GREEN,0.0,7.0,0,0.0,Confirming block order
+0.2,386.0,335.0,313.0,NORMAL,40.0,6.5,4.0,0.0,Normal speed
+0.3,387.0,335.0,314.0,NORMAL,40.0,7.0,8.0,0.0,Normal speed
+0.4,386.0,335.0,313.0,NORMAL,40.0,7.0,12.0,0.0,Normal speed
+0.5,386.0,335.0,313.0,NORMAL,40.0,7.0,16.0,0.0,Normal speed
+0.6,386.0,335.0,312.0,NORMAL,40.0,7.5,20.0,0.0075,Normal speed
+0.7,386.0,335.0,313.0,NORMAL,40.0,7.0,24.0,0.006,Normal speed
+0.802,387.0,336.0,315.0,NORMAL,40.0,2.5,28.0,0.0,Normal speed
+0.902,388.0,337.0,315.0,NORMAL,40.0,-4.5,32.0,0.0,Normal speed
+1.002,392.0,339.0,316.0,NORMAL,40.0,-8.5,36.0,-0.0105,Normal speed
+1.102,393.0,337.0,314.0,NORMAL,40.0,-6.5,39.43,-0.0045,Normal speed
+1.202,396.0,340.0,318.0,NORMAL,40.0,-5.0,40,0.0,Normal speed
+1.303,401.0,342.0,317.0,NORMAL,40.0,-8.5,38.67,-0.0105,Normal speed
+1.403,405.0,343.0,319.0,NORMAL,40.0,-1.5,40,0.0,Normal speed
+1.503,411.0,345.0,317.0,NORMAL,40.0,-3.0,40,0.0,Normal speed
+1.603,417.0,347.0,318.0,NORMAL,40.0,-3.0,40,0.0,Normal speed
+1.703,428.0,353.0,323.0,BLUE_APPROACH,39.25,-4.5,39.25,0.0,Proportional blue slowdown
+1.803,436.0,359.0,328.0,BLUE_APPROACH,37.75,-8.0,37.75,-0.009,Proportional blue slowdown
+1.903,444.0,364.0,333.0,BLUE_APPROACH,36.5,-11.0,36.5,-0.018,Proportional blue slowdown
+2.003,453.0,368.0,333.0,BLUE_APPROACH,35.5,-11.0,35.5,-0.018,Proportional blue slowdown
+2.103,465.0,376.0,342.0,BLUE_APPROACH,33.5,-15.0,33.5,-0.03,Proportional blue slowdown
+2.203,471.0,378.0,345.0,BLUE_APPROACH,33.0,-12.5,33.0,-0.0225,Proportional blue slowdown
+2.303,476.0,380.0,342.0,BLUE_APPROACH,32.5,-9.0,32.5,-0.012,Proportional blue slowdown
+2.403,480.0,385.0,342.0,BLUE_APPROACH,31.25,-3.0,31.25,0.0,Proportional blue slowdown
+2.503,480.0,387.0,343.0,BLUE_APPROACH,30.75,1.0,30.75,0.0,Proportional blue slowdown
+2.603,480.0,390.0,346.0,SLOW,30.0,2.0,30.0,0.0,Blue slowdown completed
+2.706,480.0,397.0,349.0,SLOW,30.0,-0.5,30.0,0.0,Maintaining reduced speed
+2.806,,404.0,355.0,SLOW,30.0,-0.5,30.0,0.0,Maintaining reduced speed
+2.906,,409.0,358.0,SLOW,30.0,-2.5,30.0,0.0,Maintaining reduced speed
+3.006,,413.0,357.0,SLOW,30.0,-0.5,30.0,0.0,Maintaining reduced speed
+3.107,,418.0,365.0,SLOW,30.0,-2.5,30.0,0.0,Maintaining reduced speed
+3.207,,418.0,359.0,SLOW,30.0,3.0,30.0,0.0,Maintaining reduced speed
+3.307,,425.0,364.0,SLOW,30.0,6.5,30.0,0.0045,Maintaining reduced speed
+3.407,,434.0,366.0,SLOW,30.0,2.0,30.0,0.0,Maintaining reduced speed
+3.507,,438.0,369.0,SLOW,30.0,2.0,30.0,0.0,Maintaining reduced speed
+3.607,,453.0,378.0,SLOW,30.0,-1.0,30.0,0.0,Maintaining reduced speed
+3.707,,454.0,376.0,SLOW,30.0,2.5,30.0,0.0,Maintaining reduced speed
+3.807,,459.0,375.0,SLOW,30.0,9.0,30.0,0.012,Maintaining reduced speed
+3.907,,470.0,385.0,SLOW,30.0,3.5,30.0,0.0,Maintaining reduced speed
+4.007,,476.0,386.0,SLOW,30.0,4.5,30.0,0.0,Maintaining reduced speed
+4.107,,480.0,390.0,RED_APPROACH,30.0,4.5,30.0,0.0,Proportional red deceleration
+4.207,,480.0,398.0,RED_APPROACH,23.142857142857142,-2.0,23.14,0.0,Proportional red deceleration
+4.307,,480.0,401.0,RED_APPROACH,20.571428571428573,-1.5,20.57,0.0,Proportional red deceleration

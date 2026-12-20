@@ -1,0 +1,6 @@
+Time_s,Green_Y,Blue_Y,Red_Y,State,Traffic_Target,Path_Error,Forward_Command,Steering_Command,Reason
+0.0,385.0,333.0,,WAIT_GREEN,0.0,2.5,0,0.0,Confirming block order
+0.1,384.0,332.0,289.0,WAIT_GREEN,0.0,2.5,0,0.0,Confirming block order
+0.201,385.0,332.0,288.0,WAIT_GREEN,0.0,2.5,0,0.0,Confirming block order
+0.301,385.0,332.0,288.0,NORMAL,40.0,2.5,4.0,0.0,Normal speed
+0.401,385.0,333.0,,STOPPED,0.0,2.5,0,0,Red marker lost
