@@ -1,45 +1,99 @@
-# MasterPi autonomous navigation and traffic control
+# Vision-Based Autonomous Navigation and Traffic Control
 
-A Raspberry Pi 5 guides a Hiwonder MasterPi along a black path while responding to three colored markers. Green enables normal travel, blue initiates a slowdown and red triggers a stop. We tested the system on a structured indoor course at George Mason University for ECE 625.
+A Hiwonder MasterPi robot follows a black path and responds to colored markers using a single camera and a Raspberry Pi 5. On an indoor course at George Mason University, the robot tracked the path, slowed for blue and stopped at red with **60 cm of observed clearance**. The featured run recorded a **mean absolute tracking error of 5.007 pixels**.
 
-[Technical paper](docs/paper.pdf) · [Slides](docs/slides.pdf) · [Trial summary](results/trial_summary.csv) · [Final log](results/logs/hybrid_v4_path_following_20250329_081133.csv)
+**[View or download the robot demonstration (MP4, 2.07 MB)](./ECE%20625%20VIDEO.mp4)**
 
-![Tracking error during the selected run](results/02_path_error.png)
+[Technical paper](docs/paper.pdf) · [Presentation](docs/slides.pdf) · [17-trial summary](results/trial_summary.csv) · [Featured run CSV](results/logs/hybrid_v4_path_following_20250329_081133.csv)
 
-## Two decisions from one camera
+## How the robot navigates
 
-1. **Which way should the robot steer?** OpenCV identifies colored regions in HSV space. The lane detector masks those regions before measuring the black path. A proportional controller uses the path offset to steer while moving forward. A ±5 pixel dead zone suppresses corrections near the reference.
-2. **How fast should it move?** A state machine confirms the marker order and uses the markers' vertical image positions to adjust the forward command. The red approach ends at a low command cutoff. The robot does not measure a 60 cm range directly.
+The camera supplies two measurements for each control update. The horizontal position of the black path determines steering. The vertical positions of the colored markers determine the forward command.
 
-![Forward command through the traffic sequence](results/01_forward_command.png)
+### Steering from path error
 
-## Selected run 081133
+OpenCV detects the markers in HSV color space. The vision pipeline masks those regions before locating the black path, so the colored blocks do not contribute to the path estimate. The controller compares the detected path position with a reference and adjusts steering as the robot moves.
 
-| Measurement | Result |
-|---|---:|
-| Logged samples including final stop | 68 |
-| Mean absolute path error | 5.007 px |
-| Root mean square path error | 5.811 px |
+The proportional controller ignores offsets within **±5 pixels** to avoid reacting to small fluctuations. Outside this band, it applies a gain of **0.003** to the excess error and limits the steering command to **±0.08** before accounting for forward motion. For example, a +13 px offset leaves 8 px beyond the dead zone and produces a steering request of +0.024.
+
+![Path tracking error over time for run 081133](results/02_path_error.png)
+
+### Forward motion from traffic markers
+
+A finite-state machine uses the markers’ vertical image coordinates as a cue for approach. The thresholds below depend on the camera position and course setup.
+
+| Marker | Controller response |
+| --- | --- |
+| Green | Confirm the starting marker order for three consecutive updates, then set the normal forward target to 40. |
+| Blue | Reduce the target from 40 to 30 as the marker moves from image row 350 to 390. Hold 30 after the slowdown. |
+| Red | Reduce the target starting at row 390. Stop when the target reaches the low-duty cutoff or the marker reaches row 425. |
+
+The forward values are uncalibrated motor commands. The controller also stops if it loses the red marker after completing the blue slowdown or beginning the red approach.
+
+![Forward command during startup, normal travel, slowdown and stopping](results/01_forward_command.png)
+
+## Experimental results
+
+The [log for run 081133](results/logs/hybrid_v4_path_following_20250329_081133.csv) shows the first blue slowdown at 1.803 s. The robot reached the reduced command at 2.807 s and held it until the red approach began at 6.616 s. At 6.716 s, the low-duty cutoff triggered a stop with the red marker at row 402, before the row-425 threshold.
+
+| Measurement | Run 081133 |
+| --- | ---: |
+| Logged samples, including the stop | 68 |
+| Mean absolute path error (MAE) | 5.007 px |
+| Root mean square path error (RMSE) | 5.811 px |
 | Maximum absolute path error | 13 px |
-| Observed physical stopping clearance | 60 cm |
+| Physical stopping clearance, measured separately | 60 cm |
 
-The clearance was measured separately. Path errors are image coordinates and command values are uncalibrated. The 17 development runs used different settings and durations. The selected run illustrates performance under one setup. Some failure events may fall outside logged samples.
+The team measured clearance on the course. The camera controller does not estimate distance in centimeters. The 17 development trials used different settings and durations, so this run illustrates one configuration. Some failures may have occurred between logged samples.
+
+[Browse all 10 plots](results/) · [Compare development trials](results/10_trial_comparison.png) · [Read the plotting notes](results/README.txt)
+
+Plots 01–06 use recorded samples. Plots 07–09 illustrate the theoretical control laws. Plot 10 compares the development runs.
 
 ## Verify the results offline
 
-Run `python verify.py` from the repository root with Python 3. No robot or third-party packages are required. Each row prints the trial ID, sample count, MAE, RMSE, peak absolute error and final state. The script checks row counts and all three error metrics against the summary.
+With Git and Python 3 installed, run the following commands. Verification uses only the Python standard library and requires no robot.
 
-[Plots](results/) 01–06 use recorded samples, 07–09 illustrate theoretical control laws and 10 compares development runs. Log filenames reflect the robot clock.
+```bash
+git clone https://github.com/ShanmukhJonnalagadda/Vision-Based-Autonomous-Navigation-and-Traffic-Control.git
+cd Vision-Based-Autonomous-Navigation-and-Traffic-Control
+python verify.py
+```
 
-## Hardware and software
+Use `python3 verify.py` if your system names the Python 3 executable `python3`.
 
-The [controller](src/ece625_hybrid_v4_path_following.py) combines [traffic logic](src/ece625_hybrid_core_v4.py) and [camera processing](src/ece625_integrated_v22.py). A main guard was added around signal registration and startup to prevent execution on import.
+The [verification script](verify.py) reads each [trial log](results/logs/) and checks its sample count, MAE, RMSE and maximum absolute error against the [summary](results/trial_summary.csv). A successful check ends with these two lines.
 
-**Hardware setup is incomplete.** The archived source lacks `ece625_lane_detector_wide.py`, which must provide `find_lane(frame)` returning error, positions and mask. The original robot also used NumPy, OpenCV, curl, a local camera service on port 8080 and a customized MasterPi RPC service on port 9030 supporting SetECE625Motion and SetTrafficSpeed. Vendor service files are excluded. These scripts can actuate motors. Verify calibration, stop behavior and the watchdog with wheels raised before any floor test.
+```text
+081133 68 5.007 5.811 13.000 STOPPED
+Verified 17 trials
+```
+
+Verification confirms that the summary matches the CSV data. The last column reports each trial’s final logged state. Several development trials ended before the red stop.
+
+## Hardware and source code
+
+The robot used a Raspberry Pi 5, a Hiwonder MasterPi chassis and a camera. The software used Python, NumPy, OpenCV, curl, a camera stream on port 8080 and a customized MasterPi RPC service on port 9030.
+
+| Source | Responsibility |
+| --- | --- |
+| [Path-following controller](src/ece625_hybrid_v4_path_following.py) | Combine steering and forward commands, enforce motion limits and log each update. |
+| [Traffic controller](src/ece625_hybrid_core_v4.py) | Confirm marker order, manage state transitions and compute the forward target. |
+| [Camera processing](src/ece625_integrated_v22.py) | Capture frames and combine marker detection with path measurements. |
+
+**Hardware reproduction requires additional files.** The archive is missing `ece625_lane_detector_wide.py`, which must expose `find_lane(frame)` and return the error, positions and mask. The vendor service files are also excluded. The custom RPC service must support `SetECE625Motion` and `SetTrafficSpeed`.
+
+The controller can actuate the motors. Before a floor test, secure the robot with all wheels raised and check calibration, steering direction, stop behavior and the watchdog.
 
 ## Team
 
-- **Sai Shanmukhnath Jonnalagadda** developed the Python vision pipeline, HSV detection, proportional control, gain tuning, dead zone and state machine.
+**ECE 625 Robotics · George Mason University**
+
+- **Sai Shanmukhnath Jonnalagadda** developed the Python vision pipeline, HSV marker detection, proportional steering controller and traffic state machine, and tuned the gain and dead zone.
 - **Chetan Vallabhaneni** handled hardware setup, reference tracking, motor integration, trial data collection, simulation and performance analysis.
 
-Both authors integrated and tested the system and prepared the paper and slides.
+Both authors integrated and tested the system and prepared the technical paper and presentation.
+
+## License
+
+[MIT License](LICENSE)
