@@ -85,6 +85,20 @@ The robot used a Raspberry Pi 5, a Hiwonder MasterPi chassis and a camera. The s
 
 The controller can actuate the motors. Before a floor test, secure the robot with all wheels raised and check calibration, steering direction, stop behavior and the watchdog.
 
+## Offline Lane Detector Reconstruction
+
+The original lane detector was unavailable in the archived
+hardware implementation. An offline reconstruction was developed
+using documented calibration parameters and detection logic.
+
+- [Reconstructed Lane Detector](offline_reconstruction/ece625_lane_detector_wide.py)
+- [Automated Tests](offline_reconstruction/test_recovery.py)
+- [Recovery Documentation](offline_reconstruction/RECOVERY.md)
+
+All 10 synthetic tests passed. Hardware validation remains
+outstanding. The original 17 experimental trials were recorded
+using the original implementation.
+
 ## Team
 
 **ECE 625 Robotics · George Mason University**
